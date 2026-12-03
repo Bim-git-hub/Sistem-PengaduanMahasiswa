@@ -1,7 +1,7 @@
 # Progress
 
 ## Fase 1: Perencanaan dan Desain
-- Status: hampir selesai; semua task T1.1–T1.6 + PR ter-merge; T1.3 terpenuhi; exit criteria hanya **branch protection aktif** yang menunggu manusia (PRD hanya-manusia). Belum ditandai selesai.
+- Status: **selesai**. Semua task T1.1–T1.6 + PR ter-merge + T1.3 + branch protection `main` aktif (diverifikasi via API).
 - Task selesai (PR ter-merge squash di `main`, origin/main `cc0abf5`+):
   - T1.1 commit awal di main `docs: commit awal proyek Sistem Pengaduan Mahasiswa` (README, .gitignore, .nvmrc, docs/PRD.md, AGENTS.md dari Lampiran D, docs/PROGRESS.md, docs/BUTUH-MANUSIA.md; + package.json minimal agar `npm run lint`/`npm test` bisa dijalankan). Satu-satunya push langsung ke main.
   - T1.2 PR #6 `docs/issue-pr-template` `docs: tambah template Issue dan PR` (bug_report Lampiran A, feature_request, risk, PR Lampiran B).
@@ -14,7 +14,7 @@
   - [x] Issue dan milestone ada (T1.3; 32 Issue + M1–M6 + label; diverifikasi via API; fallback docs/issues-backlog.md)
   - [x] Desain ter-merge lewat PR (T1.4; PR #2)
   - [x] Risk register v1 ter-merge lewat PR (T1.5; PR #1)
-  - [ ] Branch protection aktif (T1.6; instruksi persis di docs/BUTUH-MANUSIA.md; **hanya manusia** PRD Bagian 2; diverifikasi **tidak ada rule** — endpoint 404; **`ci` belum ada** sampai T2.1/Fase 4, jangan wajibkan check `ci` sebelum CI ada; sampai aktif agent tetap tidak push langsung ke `main`. PRD Bagian 9 check `ci` diwajibkan Fase 4 T4.4.)
+  - [x] Branch protection aktif (T1.6; PRD hanya-manusia + Bagian 9 `gh`; diaktifkan + diverifikasi: wajib PR + 1 approval + dismiss stale + no force-push + no delete + squash-only `allow_squash_merge` + hapus branch otomatis + secret scanning + push protection + Dependabot alerts; `enforce_admins`=false; **tidak** wajibkan check `ci` sampai T2.1/Fase 4 T4.4 karena CI belum ada; satu-satunya commit langsung `main` T1.1).
 - Keputusan dan catatan:
   - Stack PRD default Node.js 20 + Express + SQLite; `.nvmrc`=20. Lokal terdeteksi Node v24; rekomendasi pakai Node 20 (nvm). Terkait R-10. Struktur repo PRD Bagian 6. (User menanyakan "PHP Rust"; dipilih PRD default Node.js.)
   - `gh` tidak terpasang; T1.3 dikerjakan lewat GitHub API dengan token git (tidak dicetak/di-commit); approval PR manusia; fallback docs/issues-backlog.md.
