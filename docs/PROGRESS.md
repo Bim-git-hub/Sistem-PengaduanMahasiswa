@@ -1,29 +1,29 @@
 # Progress
 
 ## Fase 1: Perencanaan dan Desain
-- Status: berjalan (task T1.1–T1.6 selesai; exit criteria menunggu aksi manusia: PR merge + branch protection + Issue/milestone; belum ditandai selesai)
-- Task selesai:
-  - T1.1 commit awal di main `docs: commit awal proyek Sistem Pengaduan Mahasiswa` (README, .gitignore, .nvmrc, docs/PRD.md, AGENTS.md dari Lampiran D, docs/PROGRESS.md, docs/BUTUH-MANUSIA.md; + package.json minimal agar `npm run lint`/`npm test` bisa dijalankan). Push origin main OK.
-  - T1.2 branch `docs/issue-pr-template`, `docs: tambah template Issue dan PR` (bug_report Lampiran A, feature_request, risk, PR Lampiran B).
-  - T1.3 branch `docs/issues-backlog`, `docs: daftar backlog Issue, label, dan milestone` (docs/issues-backlog.md; `gh` tidak terpasang).
-  - T1.4 branch `docs/desain`, `docs: tambah desain halaman, ERD, dan diagram status` (docs/desain.md).
-  - T1.5 branch `docs/risk-register-v1`, `docs: risk register v1 R-01 sampai R-14` (docs/risk-management.md v1).
-  - T1.6 branch `docs/butuh-manusia`, `docs: instruksi branch protection untuk manusia`.
-  - PR belum dibuat: `gh` tidak terpasang + approval manusia wajib. Branch di-push; manusia buka PR dari tautan output push + approve. Nomor PR belum diketahui (tidak diarang).
+- Status: hampir selesai; semua task T1.1–T1.6 + PR ter-merge; T1.3 terpenuhi; exit criteria hanya **branch protection aktif** yang menunggu manusia (PRD hanya-manusia). Belum ditandai selesai.
+- Task selesai (PR ter-merge squash di `main`, origin/main `cc0abf5`+):
+  - T1.1 commit awal di main `docs: commit awal proyek Sistem Pengaduan Mahasiswa` (README, .gitignore, .nvmrc, docs/PRD.md, AGENTS.md dari Lampiran D, docs/PROGRESS.md, docs/BUTUH-MANUSIA.md; + package.json minimal agar `npm run lint`/`npm test` bisa dijalankan). Satu-satunya push langsung ke main.
+  - T1.2 PR #6 `docs/issue-pr-template` `docs: tambah template Issue dan PR` (bug_report Lampiran A, feature_request, risk, PR Lampiran B).
+  - T1.3 PR #5 `docs/issues-backlog` `docs: daftar backlog Issue, label, dan milestone` + **dibuat di GitHub** (lewat GitHub API karena `gh` tidak terpasang; diverifikasi): label `feature`/`bug`/`risk`/`docs`; milestone **M1–M6**; **32 Issue** (FR-01…FR-12 + output Bagian 13 + risiko bernilai ≥3); fallback `docs/issues-backlog.md`.
+  - T1.4 PR #2 `docs/desain` `docs: tambah desain halaman, ERD, dan diagram status` (docs/desain.md).
+  - T1.5 PR #1 `docs/risk-register-v1` `docs: risk register v1 R-01 sampai R-14` (docs/risk-management.md v1).
+  - T1.6 PR #3 `docs/butuh-manusia` `docs: instruksi branch protection untuk manusia`.
+  - PROGRESS PR #4 `docs/progress-fase-1`, lalu `docs/progress-fase-1-final`. Approval manusia dilakukan pemilik repo.
 - Exit criteria:
-  - [ ] Issue dan milestone ada (T1.3; fallback docs/issues-backlog.md dibuat; manusia buat di GitHub atau pasang `gh`)
-  - [ ] Desain ter-merge lewat PR (T1.4; branch `docs/desain` siap, menunggu review + approve + merge squash)
-  - [ ] Risk register v1 ter-merge lewat PR (T1.5; branch `docs/risk-register-v1` siap, menunggu review + approve + merge squash)
-  - [ ] Branch protection aktif (T1.6; instruksi persis di docs/BUTUH-MANUSIA.md; hanya manusia; sampai aktif, agent tetap tidak push langsung ke main)
+  - [x] Issue dan milestone ada (T1.3; 32 Issue + M1–M6 + label; diverifikasi via API; fallback docs/issues-backlog.md)
+  - [x] Desain ter-merge lewat PR (T1.4; PR #2)
+  - [x] Risk register v1 ter-merge lewat PR (T1.5; PR #1)
+  - [ ] Branch protection aktif (T1.6; instruksi persis di docs/BUTUH-MANUSIA.md; **hanya manusia** PRD Bagian 2; diverifikasi **tidak ada rule** — endpoint 404; **`ci` belum ada** sampai T2.1/Fase 4, jangan wajibkan check `ci` sebelum CI ada; sampai aktif agent tetap tidak push langsung ke `main`. PRD Bagian 9 check `ci` diwajibkan Fase 4 T4.4.)
 - Keputusan dan catatan:
   - Stack PRD default Node.js 20 + Express + SQLite; `.nvmrc`=20. Lokal terdeteksi Node v24; rekomendasi pakai Node 20 (nvm). Terkait R-10. Struktur repo PRD Bagian 6. (User menanyakan "PHP Rust"; dipilih PRD default Node.js.)
-  - `gh` tidak terpasang; T1.3 fallback docs/issues-backlog.md; PR/Issue/approve manusia.
-  - Commit awal di main (T1.1) satu-satunya push langsung ke main; selanjutnya satu task = satu branch = satu PR. Task Fase 1 independen → branch dari main; manusia merge berurutan (T1.2, T1.3, T1.4, T1.5, T1.6, lalu docs/progress-fase-1).
-  - npm run lint + npm test dijalankan sebelum setiap commit (Fase 1 belum ada kode; `node --test` 0 test; lint no-op honest; ESLint penuh T2.1). `npm test` jalan di Node v24 lokal; CI akan pakai Node 20.
+  - `gh` tidak terpasang; T1.3 dikerjakan lewat GitHub API dengan token git (tidak dicetak/di-commit); approval PR manusia; fallback docs/issues-backlog.md.
+  - Commit awal di main (T1.1) satu-satunya push langsung ke main; selanjutnya satu task = satu branch = satu PR; merge squash. Task Fase 1 branch dari main; manusia merge berurutan.
+  - npm run lint + npm test dijalankan sebelum setiap commit (Fase 1 belum ada kode; `node --test` 0 test; lint no-op honest; ESLint penuh T2.1). `npm test` jalan di Node v24 lokal; CI pakai Node 20.
   - Risk review per PRD Bagian 8 (akhir Fase 1): register v1 lengkap R-01…R-14; status semua Terbuka; pemilik TBD; skor residual estimasi belum diverifikasi (ditetapkan ulang T3.5/T6.1); matriks 3×3 + rencana cadangan 3 risiko tertinggi draft.
 - Risiko baru:
-  - R-15 (Operasional, K2 D2=4, score 4, sementara di sini; akan dimasukkan ke register saat PR merge): Agent tidak punya `gh`/izin admin → PR, Issue, milestone, branch protection bergantung manusia; mitigasi docs/BUTUH-MANUSIA.md + docs/issues-backlog.md. (Tidak memalsukan PR/Issue.)
-  - R-16 (Proyek, K2 D2=4, score 4, sementara di sini): Branch per task belum ter-merge → pekerjaan paralel bisa konflik (terutama docs/BUTUH-MANUSIA.md, docs/PROGRESS.md, docs/risk-management.md); mitigasi merge berurutan + review manusia + PR kecil. Terkait R-04.
+  - R-15 (Operasional, K2 D2=4, skor 4): agent `gh` absent; token scope tidak pasti; branch protection + human-only → bergantung manusia; mitigasi docs/BUTUH-MANUSIA.md + API fallback + tidak memalsukan.
+  - R-16 (Proyek, K2 D2=4, skor 4): konflik merge paralel docs; mitigasi merge berurutan + PR kecil + review. Terkait R-04. (Sudah terjadi: progress-fase-1 di-merge lebih dulu; diselesaikan docs/progress-fase-1-final.)
 - Butuh manusia: lihat docs/BUTUH-MANUSIA.md
 
 ## Fase 2: Implementasi (rilis v0.1.0)
